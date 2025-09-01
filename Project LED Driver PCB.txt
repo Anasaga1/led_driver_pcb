@@ -1,0 +1,44 @@
+Project: LED Driver PCB
+Designer: Anas Aga
+Tool: KiCad 7.0
+
+-------------------------------------------------
+1. Provided Files
+-------------------------------------------------
+- Gerber files (Top/Bottom Copper, Solder Mask, Silkscreen, Edge Cuts)
+- NC Drill files (through-hole and via)
+- STEP export (3D model of PCB)
+- BOM (Bill of Materials)
+- Datasheets (from DigiKey)
+
+-------------------------------------------------
+2. Key Component Calculation
+-------------------------------------------------
+LED Series Resistor (R1):
+
+Formula:
+R = (Vsupply - Vf) / If
+
+Calculation:
+R = (24V - 2V) / 20mA
+R = 1100 Ω (≈ 1.1 kΩ)
+
+Power Rating:
+P = I² × R = (0.02 A)² × 1100 Ω = 0.44 W
+Choose 0.5 W minimum resistor (preferably 1 W for safety margin).
+*But used 1.2kw in the design as this reduces the LED  current .  This current is safe for the LED, reduces power dissipation, and improves component availability.
+-------------------------------------------------
+3. Connections
+-------------------------------------------------
+- Input Supply: +24V, GND
+- LED Output: LED Anode → Resistor → +24V
+               LED Cathode → GND
+- All footprints and values referenced with DigiKey datasheets.
+
+-------------------------------------------------
+4. Manufacturing Notes
+-------------------------------------------------
+- Board origin set to lower-left corner in KiCad.
+- Drill files included for fabrication.
+- Minimum trace width/clearance as per manufacturer’s requirements.
+- Resistor footprint selected for 1210 package, 0.5 W rating.
